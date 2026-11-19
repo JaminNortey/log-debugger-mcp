@@ -1,0 +1,7 @@
+2026-11-19T08:15:11.001Z ##[group]Run npm run build
+2026-11-19T08:15:11.002Z > web-app@1.2.0 build
+2026-11-19T08:15:11.003Z > tsc && vite build
+2026-11-19T08:15:12.441Z src/components/DeploymentCard.tsx(42,15): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+2026-11-19T08:15:12.442Z src/api/client.ts:88:7 - error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+2026-11-19T08:15:12.500Z ##[endgroup]
+2026-11-19T08:15:12.510Z ##[error]Process completed with exit code 2.

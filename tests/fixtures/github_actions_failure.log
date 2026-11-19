@@ -1,0 +1,8 @@
+2026-11-19T09:00:01.000Z ##[group]Run npm ci && npm run build
+2026-11-19T09:00:04.210Z npm error code EUSAGE
+2026-11-19T09:00:04.211Z npm error `npm ci` can only install packages when your package.json and package-lock.json are in sync.
+2026-11-19T09:00:04.212Z npm error Missing: zod@3.25.0 from lock file
+2026-11-19T09:00:04.500Z src/server.ts:48:12 - error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+2026-11-19T09:00:05.100Z HttpError: 403 Resource not accessible by integration
+2026-11-19T09:00:05.110Z ##[endgroup]
+2026-11-19T09:00:05.120Z ##[error]Process completed with exit code 1.

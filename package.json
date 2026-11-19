@@ -1,0 +1,40 @@
+{
+  "name": "log-debugger-mcp",
+  "version": "1.0.0",
+  "description": "Local DevOps & CI/CD Log Debugger MCP Server — pulls stack traces from Docker, GitHub Actions, and local build logs and proposes fixes.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "log-debugger-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "devops",
+    "cicd",
+    "docker",
+    "github-actions",
+    "log-debugger",
+    "stack-trace"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

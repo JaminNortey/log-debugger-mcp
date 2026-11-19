@@ -1,0 +1,6 @@
+2026-11-19T09:05:10.011Z [INFO] Starting payments-worker v3.2.0
+2026-11-19T09:05:11.045Z [INFO] Connecting to postgres://svc_user:s3cr3t_pw_99@127.0.0.1:5432/payments
+2026-11-19T09:05:11.092Z Error: connect ECONNREFUSED 127.0.0.1:5432
+2026-11-19T09:05:11.092Z     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+2026-11-19T09:05:11.092Z     at connectDb (/app/src/db.ts:18:9)
+2026-11-19T09:05:15.200Z FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory

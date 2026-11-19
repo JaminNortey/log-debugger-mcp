@@ -1,0 +1,8 @@
+[2026-11-19 08:20:00] Starting Celery worker for queue=embeddings
+Traceback (most recent call last):
+  File "/app/worker/main.py", line 64, in run_job
+    df = load_full_dataset(job.uri)
+  File "/app/worker/loader.py", line 19, in load_full_dataset
+    return [bytearray(1024 * 1024 * 50) for _ in range(100)]
+MemoryError: Unable to allocate 50.0 MiB for an array
+Killed process 421 (python3) total-vm:2412000kB, anon-rss:2097152kB

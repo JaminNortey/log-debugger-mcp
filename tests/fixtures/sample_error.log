@@ -1,0 +1,50 @@
+2026-11-19T09:21:04.112Z [ci-runner] Starting service build and smoke test...
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.6s
+
+#3 [builder 1/4] FROM docker.io/library/node:22-alpine@sha256:931d7d57f8c1fd0e2179dbff7cc7da4c9dd100998bc2b32afc85142d8efbc213
+#3 CACHED
+
+#4 [builder 2/4] WORKDIR /app
+#4 CACHED
+
+#5 [builder 3/4] COPY package.json package-lock.json ./
+#5 DONE 0.1s
+
+#6 [builder 4/4] RUN npm ci && npm run build
+#6 1.412 added 142 packages in 1s
+#6 1.890 > billing-api@1.4.0 build
+#6 1.890 > tsc -p tsconfig.build.json
+#6 DONE 2.3s
+
+#7 [stage-1 3/5] COPY --from=builder /app/dist ./dist
+#7 ERROR: failed to calculate checksum of ref 8a1f3c::9f4e2a: "/app/dist": not found
+------
+ > [stage-1 3/5] COPY --from=builder /app/dist ./dist:
+------
+Dockerfile:24
+--------------------
+  22 |     WORKDIR /app
+  23 |     COPY --from=builder /app/node_modules ./node_modules
+  24 | >>> COPY --from=builder /app/dist ./dist
+  25 |     CMD ["node", "dist/server.js"]
+--------------------
+ERROR: failed to solve: failed to compute cache key: failed to calculate checksum of ref 8a1f3c::9f4e2a: "/app/dist": not found
+
+2026-11-19T09:21:18.402Z [staging-fallback] Running previous container image billing-api:1.3.9 for smoke check...
+2026-11-19T09:21:19.105Z billing-api | [INFO] Booting billing-api v1.3.9 (NODE_ENV=staging)
+2026-11-19T09:21:19.218Z billing-api | [INFO] Initializing webhook processor...
+2026-11-19T09:21:19.489Z billing-api | node:internal/process/promises:394
+2026-11-19T09:21:19.489Z billing-api |     triggerUncaughtException(err, true /* fromPromise */);
+2026-11-19T09:21:19.489Z billing-api |     ^
+2026-11-19T09:21:19.490Z billing-api | TypeError: Cannot read properties of undefined (reading 'signingSecret')
+2026-11-19T09:21:19.490Z billing-api |     at verifyWebhookConfig (/app/src/webhooks/stripe.ts:31:38)
+2026-11-19T09:21:19.490Z billing-api |     at async bootstrapWebhooks (/app/src/webhooks/index.ts:14:5)
+2026-11-19T09:21:19.490Z billing-api |     at async startServer (/app/src/server.ts:52:3)
+2026-11-19T09:21:19.491Z billing-api | Node.js v22.14.0
+2026-11-19T09:21:19.510Z [staging-fallback] Container billing-api exited with code 1

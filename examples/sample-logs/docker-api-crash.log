@@ -1,0 +1,17 @@
+2026-11-19T08:10:01.102Z api-server | [INFO] Booting API server v2.4.1 on port 8080
+2026-11-19T08:10:01.410Z api-server | [INFO] Connecting to postgres://admin:supersecretpass@127.0.0.1:5432/prod_db
+2026-11-19T08:10:01.455Z api-server | Error: connect ECONNREFUSED 127.0.0.1:5432
+2026-11-19T08:10:01.455Z api-server |     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+2026-11-19T08:10:01.455Z api-server |     at connectPool (/app/src/db/pool.ts:28:11)
+2026-11-19T08:10:01.455Z api-server |     at startServer (/app/src/server.ts:44:5)
+2026-11-19T08:10:01.456Z api-server |   errno: -111,
+2026-11-19T08:10:01.456Z api-server |   code: 'ECONNREFUSED',
+2026-11-19T08:10:01.456Z api-server |   syscall: 'connect',
+2026-11-19T08:10:01.456Z api-server |   address: '127.0.0.1',
+2026-11-19T08:10:01.456Z api-server |   port: 5432
+2026-11-19T08:10:04.460Z api-server | [WARN] Retrying database connection (attempt 2/3)...
+2026-11-19T08:10:04.470Z api-server | Error: connect ECONNREFUSED 127.0.0.1:5432
+2026-11-19T08:10:04.470Z api-server |     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+2026-11-19T08:10:04.470Z api-server |     at connectPool (/app/src/db/pool.ts:28:11)
+2026-11-19T08:10:04.470Z api-server |     at startServer (/app/src/server.ts:44:5)
+2026-11-19T08:10:04.475Z api-server | FATAL: Exceeded maximum database connection retries. Exiting.
